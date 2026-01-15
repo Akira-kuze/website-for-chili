@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chili's Grill & Bar | Burgers, Fajitas & Margaritas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* === CSS RESET & BASE === */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        
+        /* Exact Chili's Brand Colors */
+        :root {
+            --chilis-red: #C41E3A;
+            --chilis-red-dark: #A11A32;
+            --chilis-black: #1A1A1A;
+            --chilis-gray: #333333;
+            --chilis-light-gray: #F5F5F5;
+            --chilis-white: #FFFFFF;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--chilis-black);
+            line-height: 1.6;
+            background-color: var(--chilis-white);
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 { 
+            font-family: 'Montserrat', sans-serif; 
+            font-weight: 700;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* === HEADER - MATCHING ACTUAL CHILI'S SITE === */
+        .main-header {
+            background-color: var(--chilis-white);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Chili's Logo - Exact match */
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 28px;
+            color: var(--chilis-red);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .logo span {
+            color: var(--chilis-black);
+            font-weight: 400;
+            font-size: 14px;
+            margin-top: 3px;
+        }
+        
+        /* Main Navigation */
+        .main-nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        .main-nav a {
+            text-decoration: none;
+            color: var(--chilis-black);
+            font-weight: 600;
+            font-size: 16px;
+            padding: 5px 0;
+            position: relative;
+            transition: color 0.3s;
+        }
+        
+        .main-nav a:hover {
+            color: var(--chilis-red);
+        }
+        
+        /* === EXACT CHILI'S BUTTON STYLES === */
+        /* "ORDER NOW" button style from actual site */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 28px;
+            border-radius: 4px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 16px;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        /* Primary Button (Red) - Exact match to Chili's ORDER NOW button */
+        .btn-primary {
+            background-color: var(--chilis-red);
+            color: var(--chilis-white);
+            font-weight: 700;
+            padding: 14px 32px;
+            border-radius: 4px;
+            font-size: 16px;
+            text-transform: uppercase;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--chilis-red-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(196, 30, 58, 0.3);
+        }
+        
+        /* Secondary Button (Outline) */
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--chilis-red);
+            border: 2px solid var(--chilis-red);
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--chilis-red);
+            color: var(--chilis-white);
+            transform: translateY(-2px);
+        }
+        
+        /* Small Button */
+        .btn-small {
+            padding: 10px 20px;
+            font-size: 14px;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--chilis-black);
+            cursor: pointer;
+        }
+        
+        /* === HERO SECTION - Matching Chili's Style === */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--chilis-white);
+            padding: 180px 20px 100px;
+            margin-top: 70px;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        /* === PROMO BANNER - Exact Chili's Style === */
+        .promo-banner {
+            background-color: var(--chilis-red);
+            color: var(--chilis-white);
+            text-align: center;
+            padding: 12px;
+            font-weight: 600;
+            font-size: 16px;
+        }
+        
+        /* === PROMOTIONAL SECTIONS - Matching Chili's "HAPPY HOUR" Style === */
+        .promo-section {
+            padding: 80px 0;
+            background-color: var(--chilis-light-gray);
+        }
+        
+        .promo-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .promo-title h2 {
+            font-size: 36px;
+            color: var(--chilis-black);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 800;
+        }
+        
+        .promo-title p {
+            font-size: 18px;
+            color: var(--chilis-gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Promo Cards - Matching Chili's promotional layout */
+        .promo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .promo-card {
+            background: var(--chilis-white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 1px solid #eee;
+        }
+        
+        .promo-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+        }
+        
+        .promo-card-image {
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .promo-card-content {
+            padding: 25px;
+        }
+        
+        .promo-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: var(--chilis-black);
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+        
+        .promo-card p {
+            color: var(--chilis-gray);
+            margin-bottom: 20px;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        
+        .promo-badge {
+            display: inline-block;
+            background-color: var(--chilis-red);
+            color: var(--chilis-white);
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+        }
+        
+        /* === FEATURED ITEMS SECTION === */
+        .featured-section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 36px;
+            color: var(--chilis-black);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+        
+        .section-title p {
+            font-size: 18px;
+            color: var(--chilis-gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .menu-item {
+            background: var(--chilis-white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 1px solid #eee;
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+        }
+        
+        .menu-item-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .menu-item-content {
+            padding: 20px;
+        }
+        
+        .menu-item-title {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: var(--chilis-black);
+            font-weight: 700;
+        }
+        
+        .menu-item-description {
+            color: var(--chilis-gray);
+            margin-bottom: 15px;
+            font-size: 15px;
+        }
+        
+        .menu-item-price {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--chilis-red);
+            margin-bottom: 15px;
+        }
+        
+        .menu-item-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .item-tag {
+            display: inline-block;
+            background: var(--chilis-black);
+            color: var(--chilis-white);
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+        
+        /* === HAPPY HOUR SECTION - Exact Chili's Style === */
+        .happy-hour {
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), 
+                        url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--chilis-white);
+            padding: 100px 0;
+            text-align: center;
+            margin: 60px 0;
+        }
+        
+        .happy-hour-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .happy-hour h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 800;
+        }
+        
+        .happy-hour p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .happy-hour-details {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 8px;
+            margin-top: 40px;
+        }
+        
+        .happy-hour-details h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: var(--chilis-white);
+        }
+        
+        /* === REWARDS SECTION - Matching Chili's Style === */
+        .rewards-section {
+            padding: 80px 0;
+            background-color: var(--chilis-light-gray);
+        }
+        
+        .rewards-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .rewards-content h2 {
+            font-size: 36px;
+            color: var(--chilis-black);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+        
+        .rewards-content p {
+            font-size: 18px;
+            color: var(--chilis-gray);
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+        
+        .rewards-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+        
+        .reward-feature {
+            background: var(--chilis-white);
+            padding: 30px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        
+        .reward-feature i {
+            font-size: 36px;
+            color: var(--chilis-red);
+            margin-bottom: 20px;
+        }
+        
+        .reward-feature h4 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: var(--chilis-black);
+        }
+        
+        /* === SOCIAL MEDIA SECTION - Fixed === */
+        .social-section {
+            padding: 80px 0;
+        }
+        
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        
+        .social-card {
+            background: var(--chilis-white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            text-align: center;
+            padding: 30px 20px;
+            border: 1px solid #eee;
+        }
+        
+        .social-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+        }
+        
+        .social-icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+        
+        .instagram { color: #E4405F; }
+        .facebook { color: #1877F2; }
+        .twitter { color: #1DA1F2; }
+        .tiktok { color: #000000; }
+        
+        .social-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: var(--chilis-black);
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+        
+        .social-card p {
+            color: var(--chilis-gray);
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+        
+        .social-followers {
+            font-size: 14px;
+            color: var(--chilis-gray);
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        
+        /* === FOOTER === */
+        .main-footer {
+            background-color: var(--chilis-black);
+            color: var(--chilis-white);
+            padding: 60px 0 30px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h4 {
+            color: var(--chilis-white);
+            margin-bottom: 20px;
+            font-size: 18px;
+            text-transform: uppercase;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-column a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: var(--chilis-red);
+        }
+        
+        .footer-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .footer-social a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--chilis-white);
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-social a:hover {
+            background: var(--chilis-red);
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #333;
+            color: #999;
+            font-size: 14px;
+        }
+        
+        /* === RESPONSIVE DESIGN === */
+        @media (max-width: 992px) {
+            .hero h1 { font-size: 36px; }
+            .hero p { font-size: 18px; }
+            .promo-title h2, .section-title h2 { font-size: 30px; }
+            .happy-hour h2 { font-size: 36px; }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-btn { display: block; }
+            
+            .main-nav {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 80%;
+                height: calc(100vh - 70px);
+                background: var(--chilis-white);
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+                transition: left 0.3s ease;
+                padding: 30px;
+                z-index: 999;
+            }
+            
+            .main-nav.active { left: 0; }
+            
+            .main-nav ul {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn { width: 100%; max-width: 300px; }
+            
+            .promo-grid, .menu-grid, .social-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .rewards-features {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 28px; }
+            .hero p { font-size: 16px; }
+            .promo-title h2, .section-title h2 { font-size: 24px; }
+            .happy-hour h2 { font-size: 28px; }
+        }
+        
+        /* === ANIMATIONS === */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.6s ease forwards;
+        }
+    </style>
+</head>
+<body>
+    <!-- Promo Banner -->
+    <div class="promo-banner">
+        <span>New Year's Eve: Closing at 9:30 PM</span> | 
+        <span>New Year's Day: Regular hours</span>
+    </div>
+    
+    <!-- Header -->
+    <header class="main-header">
+        <div class="header-container">
+            <!-- Chili's Logo -->
+            <a href="#" class="logo">
+                CHILI'S<span>GRILL & BAR</span>
+            </a>
+            
+            <!-- Main Navigation -->
+            <nav class="main-nav" id="mainNav">
+                <ul>
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#happy-hour">Happy Hour</a></li>
+                    <li><a href="#rewards">Rewards</a></li>
+                    <li><a href="#offers">Offers</a></li>
+                </ul>
+            </nav>
+            
+            <!-- Header Actions - Exact Chili's ORDER NOW button style -->
+            <div class="header-actions">
+                <a href="#order" class="btn btn-primary">ORDER NOW</a>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>BURGERS, FAJITAS, CRISPERS, & MARGARITAS</h1>
+            <p>Fresh, bold flavors and handcrafted drinks served in a vibrant atmosphere. Experience the taste that made us famous.</p>
+            <div class="hero-buttons">
+                <a href="#menu" class="btn btn-primary">VIEW OUR MENU</a>
+                <a href="#order" class="btn btn-secondary">ORDER FOR PICKUP</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Promotional Offers Section - Matching Chili's Style -->
+    <section class="promo-section" id="offers">
+        <div class="container">
+            <div class="promo-title">
+                <h2>SPECIAL OFFERS</h2>
+                <p>Don't miss out on these limited-time deals and promotions</p>
+            </div>
+            
+            <div class="promo-grid">
+                <!-- Offer 1 -->
+                <div class="promo-card fade-in">
+                    <div class="promo-card-image" style="background-image: url('https://images.unsplash.com/photo-1550547660-d9450f859349?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+                    <div class="promo-card-content">
+                        <span class="promo-badge">Limited Time</span>
+                        <h3>TRY THE BIG QP BURGER TODAY</h3>
+                        <p>The Big QP is really a Big Mouth Burger® stacked with all of your favorite toppings and a juicy burger patty. It's big, bold and unapologetically craveable.</p>
+                        <a href="#order" class="btn btn-primary">ORDER NOW</a>
+                    </div>
+                </div>
+                
+                <!-- Offer 2 -->
+                <div class="promo-card fade-in">
+                    <div class="promo-card-image" style="background-image: url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+                    <div class="promo-card-content">
+                        <span class="promo-badge">New</span>
+                        <h3>NEW FROZEN MARGS WITH PATRÓN®</h3>
+                        <p>We're serving up three premium frozen margs made with Patrón tequila - just in time for summer. Taste the freeze!</p>
+                        <a href="#menu" class="btn btn-primary">VIEW MARGARITAS</a>
+                    </div>
+                </div>
+                
+                <!-- Offer 3 -->
+                <div class="promo-card fade-in">
+                    <div class="promo-card-image" style="background-image: url('https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+                    <div class="promo-card-content">
+                        <span class="promo-badge">Party Size</span>
+                        <h3>BRING HOME THE PARTY</h3>
+                        <p>Watch Party? Birthday? Just really hungry? For any occasion our Party Platters have you covered. Choose from wings, pasta, salads, desserts and more!</p>
+                        <a href="#catering" class="btn btn-primary">ORDER PLATTERS</a>
+                    </div>
+                </div>
+                
+                <!-- Offer 4 -->
+                <div class="promo-card fade-in">
+                    <div class="promo-card-image" style="background-image: url('https://images.unsplash.com/photo-1626645738406-c2e8372971c1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+                    <div class="promo-card-content">
+                        <span class="promo-badge">Monthly Special</span>
+                        <h3>NEW MARGS EVERY MONTH</h3>
+                        <p>Our Marg of the Month features handcrafted margaritas with premium ingredients, giving you a new marg to enjoy each month.</p>
+                        <a href="#menu" class="btn btn-primary">WHAT'S NEW</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Featured Menu Items -->
+    <section class="featured-section" id="menu">
+        <div class="container">
+            <div class="section-title">
+                <h2>FEATURED FAVORITES</h2>
+                <p>Our most craveable dishes that keep guests coming back</p>
+            </div>
+            
+            <div class="menu-grid">
+                <!-- Item 1 -->
+                <div class="menu-item fade-in">
+                    <div class="menu-item-image" style="background-image: url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+                    <div class="menu-item-content">
+                        <span class="item-tag">New</span>
+                        <h3 class="menu-item-title">BIG SMASHER BURGER®</h3>
+                        <p class="menu-item-description">Beef patty, Thousand Island, American cheese, red onions, pickles, lettuce, fries</p>
+                        <div class="menu-item-price">$14.99</div>
+                        <div class="menu-item-actions">
+                            <button class="btn btn-primary btn-small add-to-order" data-item="Big Smasher Burger">ADD TO ORDER</button>
+                            <button class="btn btn-secondary btn-small customize-item">CUSTOMIZE</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Item 2 -->
+                <div class="menu-item fade-in">
+                    <div class="menu-item-image" style="background-image: url('https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+                    <div class="menu-item-content">
+                        <span class="item-tag">Bestseller</span>
+                        <h3 class="menu-item-title">SMOKEHOUSE COMBO</h3>
+                        <p class="menu-item-description">Choice of two BBQ Classics, white cheddar mac & cheese, fries</p>
+                        <div class="menu-item-price">$22.99</div>
+                        <div class="menu-item-actions">
+                            <button class="btn btn-primary btn-small add-to-order" data-item="Smokehouse Combo">ADD TO ORDER</button>
+                            <button class="btn btn-secondary btn-small customize-item">CUSTOMIZE</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Item 3 -->
+                <div class="menu-item fade-in">
+                    <div class="menu-item-image" style="background-image: url('https://images.unsplash.com/photo-1565299585323-38d6b0865b47?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+                    <div class="menu-item-content">
+                        <span class="item-tag">Favorite</span>
+                        <h3 class="menu-item-title">TRIPLE DIPPER®</h3>
+                        <p class="menu-item-description">Select up to three appetizers from our Chili's favorites</p>
+                        <div class="menu-item-price">$18.99</div>
+                        <div class="menu-item-actions">
+                            <button class="btn btn-primary btn-small add-to-order" data-item="Triple Dipper">ADD TO ORDER</button>
+                            <button class="btn btn-secondary btn-small customize-item">CUSTOMIZE</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 50px;">
+                <a href="#full-menu" class="btn btn-primary">VIEW FULL MENU</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Happy Hour Section - Exact Chili's Style -->
+    <section class="happy-hour" id="happy-hour">
+        <div class="happy-hour-content">
+            <h2>HAPPY HOUR SPECIALS ARE HERE EVERY WEEKDAY</h2>
+            <p>When you come to Chili's, save on beers and margaritas with our happy hour specials. Choose a Chili's location and find drink specials near you.</p>
+            
+            <div class="happy-hour-details">
+                <h3>HAPPY HOUR TIMES</h3>
+                <p>Monday - Friday: 3PM - 6PM & 9PM - Close</p>
+                <p style="margin-top: 15px; font-size: 14px; opacity: 0.8;">Happy hour pricing and availability may vary. Visit or contact your local Chili's for more information.</p>
+            </div>
+            
+            <div style="margin-top: 40px;">
+                <a href="#locations" class="btn btn-primary">FIND HAPPY HOUR NEAR YOU</a>
+                <a href="#menu" class="btn btn-secondary" style="margin-left: 20px;">VIEW DRINK MENU</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Sports & Games Section -->
+    <section class="promo-section" style="background-color: var(--chilis-white);">
+        <div class="container">
+            <div class="promo-title">
+                <h2>WE HAVE THE GAMES</h2>
+                <p>Don't miss any sporting action this season</p>
+            </div>
+            
+            <div class="promo-grid">
+                <div class="promo-card fade-in">
+                    <div class="promo-card-image" style="background-image: url('https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+                    <div class="promo-card-content">
+                        <h3>CATCH ALL THE ACTION</h3>
+                        <p>Watch the games on multiple TVs and enjoy special deals on beer and margaritas during game days.</p>
+                        <a href="#happy-hour" class="btn btn-primary">VIEW GAME DAY SPECIALS</a>
+                    </div>
+                </div>
+                
+                <div class="promo-card fade-in">
+                    <div class="promo-card-image" style="background-image: url('https://images.unsplash.com/photo-1547592180-85f173990554?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+                    <div class="promo-card-content">
+                        <h3>GROUP WATCH PARTIES</h3>
+                        <p>Gather your friends for the big game! We offer group specials and reservations for watch parties.</p>
+                        <a href="#catering" class="btn btn-primary">PLAN A WATCH PARTY</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Rewards Section -->
+    <section class="rewards-section" id="rewards">
+        <div class="container">
+            <div class="rewards-content">
+                <h2>EARN FREE CHIPS & SALSA AT EVERY MEAL</h2>
+                <p>Life is more delicious with My Chili's™. Join today to enjoy FREE Chips & Salsa and more*.</p>
+                
+                <div class="rewards-features">
+                    <div class="reward-feature fade-in">
+                        <i class="fas fa-utensils"></i>
+                        <h4>Free Chips & Salsa</h4>
+                        <p>Enjoy free chips and salsa on every visit as a My Chili's™ Rewards member.</p>
+                    </div>
+                    
+                    <div class="reward-feature fade-in">
+                        <i class="fas fa-birthday-cake"></i>
+                        <h4>Free Birthday Dessert</h4>
+                        <p>Celebrate your birthday with a complimentary dessert on us.</p>
+                    </div>
+                    
+                    <div class="reward-feature fade-in">
+                        <i class="fas fa-gift"></i>
+                        <h4>Personalized Rewards</h4>
+                        <p>Earn points towards free food with personalized offers just for you.</p>
+                    </div>
+                    
+                    <div class="reward-feature fade-in">
+                        <i class="fas fa-mobile-alt"></i>
+                        <h4>Easy Re-order On App</h4>
+                        <p>Save your favorites and re-order easily through our mobile app.</p>
+                    </div>
+                </div>
+                
+                <a href="#join" class="btn btn-primary" style="padding: 18px 45px; font-size: 18px;">
+                    <i class="fas fa-user-plus"></i> JOIN MY CHILI'S™ REWARDS
+                </a>
+                
+                <p style="margin-top: 30px; font-size: 14px; color: var(--chilis-gray);">
+                    *Certain restrictions apply. See Terms & Conditions.
+                </p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Social Media Section - Fixed -->
+    <section class="social-section" id="social">
+        <div class="container">
+            <div class="section-title">
+                <h2>CONNECT WITH US</h2>
+                <p>Follow us on social media for the latest updates, promotions, and behind-the-scenes content</p>
+            </div>
+            
+            <div class="social-grid">
+                <!-- Instagram -->
+                <div class="social-card fade-in">
+                    <div class="social-icon instagram">
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                    <h3>Instagram</h3>
+                    <p>Follow us for mouthwatering food photos, behind-the-scenes content, and special promotions.</p>
+                    <div class="social-followers">1.2M Followers</div>
+                    <a href="https://www.instagram.com/chilis" target="_blank" class="btn btn-primary btn-small">
+                        FOLLOW @CHILIS
+                    </a>
+                </div>
+                
+                <!-- Facebook -->
+                <div class="social-card fade-in">
+                    <div class="social-icon facebook">
+                        <i class="fab fa-facebook"></i>
+                    </div>
+                    <h3>Facebook</h3>
+                    <p>Connect with our community, share your Chili's stories, and stay updated on all our latest news.</p>
+                    <div class="social-followers">2.1M Likes</div>
+                    <a href="https://www.facebook.com/ChilisGrillAndBar" target="_blank" class="btn btn-primary btn-small">
+                        LIKE OUR PAGE
+                    </a>
+                </div>
+                
+                <!-- Twitter -->
+                <div class="social-card fade-in">
+                    <div class="social-icon twitter">
+                        <i class="fab fa-twitter"></i>
+                    </div>
+                    <h3>Twitter / X</h3>
+                    <p>Daily deals, quick wit, and real-time conversation. We're here for the memes and the margaritas.</p>
+                    <div class="social-followers">450K Followers</div>
+                    <a href="https://twitter.com/chilis" target="_blank" class="btn btn-primary btn-small">
+                        FOLLOW @CHILIS
+                    </a>
+                </div>
+                
+                <!-- TikTok -->
+                <div class="social-card fade-in">
+                    <div class="social-icon tiktok">
+                        <i class="fab fa-tiktok"></i>
+                    </div>
+                    <h3>TikTok</h3>
+                    <p>Home of the legendary #TripleDipper cheese pulls. Watch our chefs in action and join the viral trends!</p>
+                    <div class="social-followers">850K Followers</div>
+                    <a href="https://www.tiktok.com/@chilisgrillbar" target="_blank" class="btn btn-primary btn-small">
+                        FOLLOW @CHILISGRILLBAR
+                    </a>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 50px;">
+                <a href="https://www.instagram.com/chilis" target="_blank" class="btn btn-primary" style="padding: 15px 40px;">
+                    <i class="fas fa-external-link-alt"></i> VISIT ALL OUR SOCIAL MEDIA
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h4>Menu</h4>
+                    <ul>
+                        <li><a href="#menu">Appetizers</a></li>
+                        <li><a href="#menu">Burgers</a></li>
+                        <li><a href="#menu">Fajitas</a></li>
+                        <li><a href="#menu">Margaritas</a></li>
+                        <li><a href="#menu">Desserts</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>My Chili's™</h4>
+                    <ul>
+                        <li><a href="#rewards">Join Rewards</a></li>
+                        <li><a href="#">Sign In</a></li>
+                        <li><a href="#">Gift Cards</a></li>
+                        <li><a href="#">Track Order</a></li>
+                        <li><a href="#">Nutrition Info</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>About</h4>
+                    <ul>
+                        <li><a href="#">Our Story</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Franchise Info</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Connect</h4>
+                    <p style="color: #ccc; margin-bottom: 20px;">Follow us on social media</p>
+                    <div class="footer-social">
+                        <a href="https://www.instagram.com/chilis" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.facebook.com/ChilisGrillAndBar" target="_blank"><i class="fab fa-facebook"></i></a>
+                        <a href="https://twitter.com/chilis" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.tiktok.com/@chilisgrillbar" target="_blank"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Chili's Grill & Bar. All rights reserved. The Big Smasher Burger, Triple Dipper, Big Mouth Burger, and My Chili's are trademarks of Chili's.</p>
+                <p style="margin-top: 10px;">This is a redesign concept for demonstration purposes only.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Mobile Menu Toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            document.getElementById('mainNav').classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking a link
+        const navLinks = document.querySelectorAll('.main-nav a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mainNav').classList.remove('active');
+            });
+        });
+        
+        // Order functionality
+        let orderCart = [];
+        
+        // Add to Order buttons
+        const addToOrderButtons = document.querySelectorAll('.add-to-order');
+        addToOrderButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const itemName = this.getAttribute('data-item');
+                orderCart.push(itemName);
+                
+                // Visual feedback
+                const originalText = this.innerHTML;
+                this.innerHTML = '<i class="fas fa-check"></i> ADDED!';
+                this.style.backgroundColor = '#0A5C36';
+                
+                setTimeout(() => {
+                    this.innerHTML = originalText;
+                    this.style.backgroundColor = '';
+                }, 1500);
+                
+                // Update cart count
+                updateCartCount();
+                
+                // Show notification
+                showNotification(`${itemName} added to your order!`);
+            });
+        });
+        
+        // Customize buttons
+        const customizeButtons = document.querySelectorAll('.customize-item');
+        customizeButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                showNotification('Customization options would appear here in the full version.');
+            });
+        });
+        
+        // All ORDER NOW buttons
+        const orderNowButtons = document.querySelectorAll('.btn-primary[href="#order"]');
+        orderNowButtons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                showNotification('ORDER NOW: This would open the ordering interface where you can select items and checkout.');
+            });
+        });
+        
+        // Helper function to update cart count
+        function updateCartCount() {
+            console.log(`Items in cart: ${orderCart.length}`);
+            
+            // Show notification when cart reaches certain items
+            if (orderCart.length === 3) {
+                setTimeout(() => {
+                    showNotification(`You have ${orderCart.length} items in your cart. Ready to checkout?`);
+                }, 500);
+            }
+        }
+        
+        // Helper function to show notifications
+        function showNotification(message) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.innerHTML = `
+                <div style="position: fixed; top: 100px; right: 20px; background: var(--chilis-red); color: white; padding: 15px 20px; border-radius: 4px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); z-index: 10000; max-width: 300px; animation: fadeInUp 0.3s ease;">
+                    <p style="margin: 0; font-weight: 600;">${message}</p>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+            
+            // Add CSS for animation
+            const style = document.createElement('style');
+            style.innerHTML = `
+                @keyframes fadeInUp {
+                    from { opacity: 0; transform: translateY(20px); }
+                    to { opacity: 1; transform: translateY(0); }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                
+                if (href === '#' || href.startsWith('http')) return;
+                
+                e.preventDefault();
+                
+                const targetElement = document.querySelector(href);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Add active class to navigation links based on scroll position
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section[id], div[id]');
+            const navLinks = document.querySelectorAll('.main-nav a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+        
+        // Initialize with home active
+        document.querySelector('.main-nav a[href="#home"]').classList.add('active');
+        
+        // Add animation to elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all animated elements
+        document.querySelectorAll('.fade-in').forEach(item => {
+            observer.observe(item);
+        });
+    </script>
+</body>
+</html>
